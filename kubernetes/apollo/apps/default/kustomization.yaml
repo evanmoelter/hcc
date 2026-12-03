@@ -29,3 +29,5 @@ resources:
   - ./node-red/ks-tailscale.yaml
   - ./splittie/ks.yaml
   - ./splittie/ks-database.yaml
+  - ./timemachine/ks.yaml
+  - ./timemachine/ks-storage.yaml

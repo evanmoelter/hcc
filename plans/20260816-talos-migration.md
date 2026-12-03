@@ -59,7 +59,8 @@ flowchart LR
 
 | Node | Disks | Longhorn |
 |---|---|---|
-| hcc5, hcc6 | 256GB NVMe, 1TB WD10SPSX HDD | NVMe only |
+| hcc5 | 256GB NVMe, 1TB SATA SSD | NVMe; the SSD holds [Time Machine](20261203-timemachine.md) |
+| hcc6 | 256GB NVMe, 1TB WD10SPSX HDD | NVMe only |
 | hcc7 | 256GB NVMe, 256GB SATA SSD | both |
 | hcc8 | 256GB NVMe | NVMe |
 | hcc3, hcc4 | existing drives, about 360Gi schedulable each | both after Wave 2 |
@@ -510,7 +511,7 @@ The authorized hcc4 removal completed on 2026-10-03:
 1. Confirm every app and its backups are verified on Apollo, then execute the [single-node recovery runbook](20261003-main-single-node-recovery.md): consolidate replicas, drain and remove the Odroids, and prove hcc3 can recover independently.
 2. Power off hcc3 with its disks intact for approximately one week. The operator explicitly ends the recovery window before hcc3 is wiped; Odroid disk reuse requires the successful recovery check and separate approval.
 3. Wipe hcc4, install Talos, and join it as a worker. Convert hcc3 only after its recovery window ends.
-4. Wipe the two 1TB SSDs from the Odroids and install them in hcc5 and hcc6 in place of the unused HDDs. Work one node at a time and wait for Longhorn rebuilds.
+4. Wipe the remaining 1TB SSD from the Odroids and install it in hcc6 in place of its unused HDD. Wait for Longhorn rebuilds. hcc5 already received the other SSD for [Time Machine](20261203-timemachine.md).
 5. Verify the Multus parent link, VLAN trunk, and IPv6 discovery on each worker intended to host Home Assistant before adding its IoT capability label. Confirm HA can move between eligible nodes without USB hardware.
 6. Return Apollo's Cloudflare external-dns to `policy: sync`.
 7. Delete `kubernetes/main`, `ansible/`, system-upgrade-controller, its k3s Plan, and taskfiles used only by ansible or k3s.

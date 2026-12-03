@@ -69,6 +69,7 @@ Nodes carry their address twice, and both records must be edited together:
 | internal Gateway | `192.168.21.100` |
 | external Gateway | `192.168.21.101` |
 | paperless-sftp | `192.168.21.102` |
+| timemachine | `192.168.21.103` |
 
 Declare the pool as an explicit `start`/`stop` range rather than a CIDR. `192.168.21.100`–`192.168.21.254` is not expressible as one CIDR, and Cilium reserves the first and last address of a CIDR block.
 
