@@ -1,0 +1,16 @@
+apiVersion: v1alpha1
+kind: UserVolumeConfig
+name: timemachine
+encryption:
+  provider: luks2
+  keys:
+    - slot: 0
+      tpm: {}
+      lockToState: true
+provisioning:
+  diskSelector:
+    match: disk.transport == "sata" && !disk.rotational && !system_disk && disk.serial == "<TIMEMACHINE_SSD_SERIAL>"
+  minSize: 800GiB
+  grow: true
+filesystem:
+  type: xfs

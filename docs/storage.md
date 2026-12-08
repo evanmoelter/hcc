@@ -13,7 +13,8 @@ Storage consumers should depend on `longhorn-config`, which waits for the config
 - Offline replica rebuilding restores redundancy for detached volumes, including idle apps and completed Jobs.
   This permits background disk and network activity even when no workload is using the volume.
 - NVMe user volumes are mounted at `/var/mnt/longhorn`; hcc7 also contributes its SATA SSD at
-  `/var/mnt/longhorn-sata`. Both flash types share one pool; the HDDs are excluded because Longhorn ignores disk speed.
+  `/var/mnt/longhorn-sata`. Both flash types share one pool; hcc6's HDD is excluded because Longhorn ignores disk speed.
+  hcc5's SATA SSD holds only [Time Machine](timemachine.md) data, outside Longhorn.
 - V1 instance managers request 12% of each node's allocatable CPU; account for this when sizing workloads.
 - No offsite backup is configured by this component. Replicas alone do not provide one.
 

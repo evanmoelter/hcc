@@ -62,6 +62,8 @@ Each contributes NVMe storage to Longhorn; hcc7 also contributes a SATA SSD. See
 Splittie runs [manually triggered YNAB sync jobs](./docs/splittie.md) on Apollo with a dedicated
 PostgreSQL database and R2 backups. Its CronJob stays suspended during testing and backlog processing.
 
+[Time Machine](./docs/timemachine.md) backs up the household Macs over SMB to a dedicated SSD on hcc5.
+
 Apollo also runs temporary [embedding provider evaluations](./docs/k8s-explorer-evaluation.md)
 for k8s-at-home-explorer through Flux, with retained reports and disposable evaluation databases.
 The explorer service itself is not yet deployed.

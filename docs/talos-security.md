@@ -9,6 +9,7 @@ Apollo uses SideroLabs-signed Secure Boot images and TPM-backed LUKS2 encryption
 | EPHEMERAL | all | yes |
 | longhorn | all | yes |
 | longhorn-sata | hcc7 | yes |
+| timemachine | hcc5 | yes |
 
 Keys use TPM PCR 7 and signed PCR 11 policy, with no password or KMS fallback. TPM loss or clearing
 requires rebuilding the node and restoring from replicas or backups. Replacing STATE also makes its
@@ -24,8 +25,9 @@ reboot on 2026-10-03: Secure Boot remained enabled and its three TPM-encrypted v
    [certificate recovery](certificates.md#cluster-rebuilds).
 2. Render with `task talos:render CLUSTER=apollo`. Boot `metal-amd64-secureboot.iso` for the version and
    schematic in `topf.yaml`, enable TPM/PTT, and enroll SideroLabs keys from the boot menu.
-3. Confirm disk identities before wiping. Recreate all encrypted volumes, including hcc7's SATA volume;
-   leave hcc5/hcc6's unused HDDs alone. FAST wipes clear metadata but do not sanitize old plaintext.
+3. Confirm disk identities before wiping. Recreate all encrypted volumes, including hcc7's SATA volume
+   and hcc5's `timemachine` volume; leave hcc6's unused HDD alone. FAST wipes clear metadata but do not
+   sanitize old plaintext.
 4. Apply the node's rendered config. A replacement rejoins surviving etcd members without bootstrapping.
    [Storage operations](storage.md#operations) covers stale Longhorn disk UUIDs after reprovisioning.
 5. Remove USB, test another unattended reboot, and verify Secure Boot, encrypted volumes, etcd health,

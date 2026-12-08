@@ -1,0 +1,119 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/app-template-5.2.1/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: &app timemachine
+spec:
+  interval: 30m
+  releaseName: *app
+  chartRef:
+    kind: OCIRepository
+    name: *app
+  install:
+    strategy:
+      name: RemediateOnFailure
+    remediation:
+      retries: 3
+  upgrade:
+    strategy:
+      name: RemediateOnFailure
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+      remediateLastFailure: true
+      strategy: rollback
+  rollback:
+    cleanupOnFail: true
+  values:
+    controllers:
+      timemachine:
+        annotations:
+          reloader.stakater.com/auto: "true"
+        replicas: 1
+        strategy: Recreate
+        pod:
+          automountServiceAccountToken: false
+          securityContext:
+            runAsUser: 0
+            runAsGroup: 0
+            runAsNonRoot: false
+            seccompProfile:
+              type: RuntimeDefault
+        containers:
+          app:
+            image:
+              repository: docker.io/mbentley/timemachine
+              tag: smb@sha256:c14dedd2c50e695ca55c00a628b812c34195093f71acfa1b7c5f9998a6e8bddd
+            args:
+              - /usr/sbin/smbd
+              - --foreground
+              - --no-process-group
+              - --debug-stdout
+              - --debuglevel=1
+            env:
+              TZ: ${TIMEZONE}
+              TM_USERNAME: timemachine
+              TM_GROUPNAME: timemachine
+              TM_UID: "568"
+              TM_GID: "568"
+              SHARE_NAME: TimeMachine
+              SET_PERMISSIONS: "true"
+              VOLUME_SIZE_LIMIT: 850 G
+              PASSWORD:
+                valueFrom:
+                  secretKeyRef:
+                    name: &secret timemachine-secret
+                    key: PASSWORD
+            probes:
+              liveness:
+                enabled: true
+              readiness:
+                enabled: true
+              startup:
+                enabled: true
+                spec:
+                  failureThreshold: 30
+                  periodSeconds: 5
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: false
+              capabilities:
+                drop: [ALL]
+                add: [CHOWN, DAC_OVERRIDE, FOWNER, NET_BIND_SERVICE, SETGID, SETUID]
+            resources:
+              requests:
+                cpu: 50m
+                memory: 128Mi
+              limits:
+                memory: 512Mi
+    service:
+      app:
+        controller: timemachine
+        annotations:
+          external-dns.alpha.kubernetes.io/hostname: timemachine.${SECRET_DOMAIN}
+          lbipam.cilium.io/ips: 192.168.21.103
+        type: LoadBalancer
+        ports:
+          smb:
+            port: 445
+            protocol: TCP
+    externalSecrets:
+      timemachine:
+        forceRename: *secret
+        refreshInterval: 1h
+        secretStoreRef:
+          kind: ClusterSecretStore
+          name: onepassword
+        target:
+          creationPolicy: Owner
+          deletionPolicy: Retain
+        data:
+          - secretKey: PASSWORD
+            remoteRef:
+              key: *app
+              property: PASSWORD
+    persistence:
+      data:
+        existingClaim: timemachine-data
+        globalMounts:
+          - path: /opt/timemachine
