@@ -16,11 +16,10 @@ These addresses follow [networking.md](./networking.md). Both Gateways use the `
 EnvoyProxy, with two proxy replicas per Gateway. Cilium receives each pinned address through
 `Gateway.spec.infrastructure.annotations`. The controller deploys proxies in the Gateway namespace.
 
-Workloads run as UID/GID 568 with dropped capabilities and no privilege escalation. The proxy and its
-shutdown sidecar allow filesystem writes: Envoy Gateway applies one container security configuration to both,
-and the [shutdown manager](https://github.com/envoyproxy/gateway/blob/v1.9.1/internal/cmd/envoy/shutdown_manager.go)
-writes `/tmp/shutdown-ready` without a writable volume mount. The controller and echo-server retain
-read-only root filesystems. Controller, proxy, and echo metrics are scraped by Prometheus.
+Workloads run as UID/GID 568 with dropped capabilities and no privilege escalation. The proxy keeps a
+writable root filesystem because Envoy
+[writes its log file and UDS socket there](https://github.com/envoyproxy/gateway/blob/v1.10.0/internal/infrastructure/kubernetes/proxy/resource.go).
+The controller and echo-server retain read-only root filesystems. Controller, proxy, and echo metrics are scraped by Prometheus.
 
 The proxy Services use `externalTrafficPolicy: Cluster` with Apollo's existing Cilium DSR mode to preserve
 LAN source addresses. Cilium's [L2 announcements](https://docs.cilium.io/en/stable/network/l2-announcements/#limitations)
