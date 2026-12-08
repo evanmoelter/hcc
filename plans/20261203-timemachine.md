@@ -55,12 +55,12 @@ Create item `timemachine` in `hcc-apollo` with field `PASSWORD`. Samba's user is
    `task talos:apply CLUSTER=apollo node=hcc5`.
 5. Verify with `get volumestatus u-timemachine -o yaml` that the volume is ready, LUKS2-encrypted, and
    bound to STATE, and with `get mountstatus` that `/var/mnt/timemachine` is mounted. The PV has no check
-   of its own; without the mount, the pod would write to EPHEMERAL.
+   of its own; if the directory exists without the volume behind it, the pod writes to EPHEMERAL.
 6. Remove `suspend: true` from [`ks.yaml`](../kubernetes/apollo/apps/default/timemachine/ks.yaml) in a
    follow-up PR.
 7. Check the pod's logs for `xattr test successful` and the detected filesystem `xfs`. If `smbd` fails for
    lack of a capability, add that one capability rather than the whole set.
-8. On each Mac: `sudo tmutil setdestination -a smb://timemachine@timemachine.${SECRET_DOMAIN}/TimeMachine`,
+8. On each Mac: `sudo tmutil setdestination -a -p smb://timemachine@timemachine.${SECRET_DOMAIN}/TimeMachine`,
    then start a backup and confirm it completes. Exclude Docker data, caches, and VM images first.
 
 ## Execution record

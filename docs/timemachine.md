@@ -7,10 +7,12 @@ LAN only. The [rollout plan](../plans/20261203-timemachine.md) records the decis
 
 The share lives on hcc5's 1TB SATA SSD, outside Longhorn. Talos encrypts it as the `timemachine` user volume,
 selected by serial, and mounts it at `/var/mnt/timemachine`; a static `local` PV pins the pod to hcc5.
+Talos propagates user volumes into the kubelet, so no kubelet `extraMounts` entry is needed.
 There is one copy and no offsite backup: the share is itself a backup. Backups pause while hcc5 is down.
 
-The PV does not check that the volume is mounted. After replacing the disk or rebuilding hcc5, confirm
-`/var/mnt/timemachine` in `talosctl get mountstatus` before the pod starts, or it writes to EPHEMERAL.
+The PV does not check that the volume is mounted. If the directory exists without the volume behind it,
+such as after a failed TPM unlock, the pod writes to EPHEMERAL. After replacing the disk or rebuilding hcc5,
+confirm `/var/mnt/timemachine` in `talosctl get mountstatus` before the pod starts.
 
 `fruit:time machine max size` caps the share at `850 G`, below the disk's size, so Time Machine prunes old
 snapshots before the filesystem fills. Every Mac on the share counts against the same cap.
@@ -26,10 +28,10 @@ root filesystem. Data belongs to UID/GID 568. The password comes from the `timem
 
 ## Connecting a Mac
 
-Point the Mac at the share by name rather than browsing for it:
+Point the Mac at the share by name rather than browsing for it. `-p` prompts for the share's password:
 
 ```sh
-sudo tmutil setdestination -a smb://timemachine@timemachine.${SECRET_DOMAIN}/TimeMachine
+sudo tmutil setdestination -a -p smb://timemachine@timemachine.${SECRET_DOMAIN}/TimeMachine
 ```
 
 Exclude Docker data, caches, and VM images from Time Machine to stay within the cap.
