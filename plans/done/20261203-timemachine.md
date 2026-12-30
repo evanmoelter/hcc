@@ -2,6 +2,9 @@
 
 Serve a Time Machine destination over SMB from Apollo for the household MacBooks.
 
+**Abandoned on 2026-12-29.** The operator chose to keep Mac backups off the cluster. The manifests were
+removed before the app was resumed. hcc5's SSD joined Longhorn instead, alongside a matching SSD in hcc6.
+
 ## Decisions
 
 - **Disk.** One of the Odroids' 1TB SATA SSDs replaces hcc5's unused HDD now and holds only Time Machine
@@ -65,8 +68,7 @@ Create item `timemachine` in `hcc-apollo` with field `PASSWORD`. Samba's user is
 
 ## Execution record
 
-- [ ] PR merged; PV and PVC Bound; app suspended.
-- [ ] SSD installed in hcc5; Longhorn healthy.
-- [ ] SSD wiped; serial committed; Talos applied; volume encrypted and mounted.
-- [ ] App resumed; `smbd` healthy; xattr test passed.
-- [ ] First backup from each Mac completed.
+- [x] PR merged; PV and PVC Bound; app suspended.
+- [x] SSD installed in hcc5; hcc5 Ready with its Longhorn replicas rebuilt elsewhere.
+- Abandoned before the disk was wiped or the serial committed. The Talos volume was never applied and
+  the app never ran. Pruning is disabled on the empty PV and PVC, so they are deleted by hand after merge.
