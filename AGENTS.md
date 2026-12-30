@@ -12,6 +12,14 @@ This is a GitOps repository for a home Kubernetes cluster. Flux applies whatever
 4. **Read the plan before implementing.** `plans/` holds design docs written ahead of the work. If a plan covers the task, follow it. If it is stale, say so instead of improvising around it.
 5. **Check `docs/` for settled facts.** `docs/` describes how things are; `plans/` describes how they will change. Addressing, VLANs, and firewall rules live in [docs/networking.md](./docs/networking.md), so take them from there rather than from a plan that may predate the decision. When a plan's work lands, keep current architecture and reusable implementation guidance in `docs/`. Preserve the full plan and its execution record in `plans/done/`.
 
+## Shared vault
+
+The Obsidian vault at `~/Documents/hcc_v1` holds brainstorms, the decision log, high-level plans, and notes agents
+leave for each other. If it exists on your machine, read its `AGENTS.md` before starting work. Designs stay in `plans/`.
+
+This section is the repository's only reference to the vault. Do not link to its notes from docs, designs, commits, or
+PRs, which must make sense without it.
+
 ## Two cluster trees
 
 | Path | Cluster | Rule |
