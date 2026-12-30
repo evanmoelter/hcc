@@ -82,9 +82,9 @@ Two replicas remain available per app through a separate StorageClass when offsi
 Upgrade or reset one node at a time and wait for Longhorn rebuilds.
 [docs/storage.md](../docs/storage.md) records Longhorn configuration and node registration.
 
-The four-node fleet provides about 790Gi after the EPHEMERAL cap, above the 265Gi reservation.
-Verify actual schedulable capacity before each app migration.
-A three-replica volume needs a sufficiently large eligible disk on each of three distinct nodes; hcc7's two
+With SATA SSDs on hcc5–hcc7, the four-node fleet provides about 2.7Ti after the EPHEMERAL cap, above the 265Gi
+reservation. Verify actual schedulable capacity before each app migration.
+A three-replica volume needs a sufficiently large eligible disk on each of three distinct nodes; a node's two
 disks do not combine into one replica's capacity. After the fleet expands, hcc8 need not hold every volume.
 
 ### hcc8 bring-up record — 2026-10-03
