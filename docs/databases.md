@@ -82,7 +82,8 @@ Clusters run one instance, and its PDB blocks a drain. Before draining a node, r
 The task suspends `<app>-database`, scales to two instances, and promotes the replica. Resuming Flux restores
 `instances: 1`, and CNPG removes the old primary rather than the new one. Apps see seconds of reconnects.
 CNPG promotes by itself when the primary's node is cordoned; otherwise the task sets `status.targetPrimary`,
-as `kubectl cnpg promote` does. If it fails, `<app>-database` stays suspended until resumed by hand.
+as `kubectl cnpg promote` does. If it stops early, including on Ctrl-C, it reports whether `<app>-database`
+is still suspended and how to resume it.
 
 ## SQL workloads
 
