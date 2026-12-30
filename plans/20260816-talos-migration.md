@@ -511,8 +511,8 @@ The authorized hcc4 removal completed on 2026-10-03:
 1. Confirm every app and its backups are verified on Apollo, then execute the [single-node recovery runbook](20261003-main-single-node-recovery.md): consolidate replicas, drain and remove the Odroids, and prove hcc3 can recover independently.
 2. Power off hcc3 with its disks intact for approximately one week. The operator explicitly ends the recovery window before hcc3 is wiped; Odroid disk reuse requires the successful recovery check and separate approval.
 3. Wipe hcc4, install Talos, and join it as a worker. Convert hcc3 only after its recovery window ends.
-4. Moved ahead of Wave 2: the Odroids' 1TB SSDs replace the unused HDDs in hcc5 and hcc6 and join Longhorn.
-   Swap one node at a time and wait for Longhorn rebuilds before the next.
+4. Done ahead of Wave 2 on 2026-12-29: the Odroids' 1TB SSDs replaced the unused HDDs in hcc5 and hcc6 and
+   joined Longhorn as `longhorn-sata` disks. Each node was drained, wiped, applied, and rebooted in turn.
 5. Verify the Multus parent link, VLAN trunk, and IPv6 discovery on each worker intended to host Home Assistant before adding its IoT capability label. Confirm HA can move between eligible nodes without USB hardware.
 6. Return Apollo's Cloudflare external-dns to `policy: sync`.
 7. Delete `kubernetes/main`, `ansible/`, system-upgrade-controller, its k3s Plan, and taskfiles used only by ansible or k3s.
