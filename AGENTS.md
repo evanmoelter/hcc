@@ -194,6 +194,11 @@ Hibernation alone will not stop it. Suspend the Flux Kustomization, then scale t
 
 Keep slow disks out of the pool rather than trusting the scheduler to avoid them.
 
+### New TPM-encrypted Talos volumes need a reboot
+
+Talos seals TPM keys only while PCR 11 is in its boot state. After applying a new `UserVolumeConfig` to a running node,
+its volume fails with "failed to lock PCR 11"; drain and reboot the node to provision it.
+
 ## Tooling
 
 Local tools are installed/managed with Mise. Everything should be pinned in [`mise.toml`](./mise.toml). Use mise CLI to install/update tools.

@@ -54,7 +54,7 @@ Its [service notes](./docs/node-red.md) cover credentials and Home Assistant int
 ## Hardware
 
 Apollo runs on four NUC11s: hcc5–hcc7 are control-plane nodes and hcc8 is a worker.
-Each contributes NVMe storage to Longhorn; hcc7 also contributes a SATA SSD. See
+Each contributes NVMe storage to Longhorn; hcc5–hcc7 also contribute SATA SSDs. See
 [networking](./docs/networking.md) for addresses and [storage](./docs/storage.md) for disk management.
 
 ## What runs here
