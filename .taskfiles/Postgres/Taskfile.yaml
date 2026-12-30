@@ -1,0 +1,23 @@
+---
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+version: "3"
+
+tasks:
+
+  switchover:
+    desc: Move a single-instance CNPG primary to another node through a temporary replica
+    summary: |
+      Suspends <app>-database, adds a replica, promotes it, then resumes Flux, which scales back to one instance
+      and removes the old primary. Cordon the old primary's node first to keep the replica off it.
+
+      Args:
+        app: App whose <app>-pg Cluster moves, e.g. mealie (required)
+        timeout: Seconds to wait for each phase (default: 1800)
+    prompt: Switch over '{{.app}}-pg' on cluster '{{.CLUSTER}}'... continue?
+    cmd: bash {{.SCRIPTS_DIR}}/postgres-switchover.sh {{.CLUSTER}} {{.app}} {{.timeout}}
+    requires:
+      vars: [app]
+    vars:
+      timeout: '{{.timeout | default "1800"}}'
+    preconditions:
+      - { msg: "Switchover requires CLUSTER=apollo", sh: 'test "{{.CLUSTER}}" = apollo' }

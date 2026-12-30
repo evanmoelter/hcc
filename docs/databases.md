@@ -75,6 +75,15 @@ bootstraps a new Cluster; changing the bootstrap stanza of a running Cluster doe
 Plan recovery through git, preserve the failed database and source archive, and obtain operator approval
 before changing the live cluster. Agree on any writes lost after the target.
 
+## Moving a primary
+
+Clusters run one instance, and its PDB blocks a drain. Before draining a node, run
+`task postgres:switchover CLUSTER=apollo app=<app>` for each primary on it, after cordoning the node.
+The task suspends `<app>-database`, scales to two instances, and promotes the replica. Resuming Flux restores
+`instances: 1`, and CNPG removes the old primary rather than the new one. Apps see seconds of reconnects.
+CNPG promotes by itself when the primary's node is cordoned; otherwise the task sets `status.targetPrimary`,
+as `kubectl cnpg promote` does. If it fails, `<app>-database` stays suspended until resumed by hand.
+
 ## SQL workloads
 
 SQL ConfigMaps containing dollar-quoted blocks need the annotation
