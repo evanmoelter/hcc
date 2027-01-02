@@ -152,6 +152,10 @@ uses a baseline. Both rendering tools output the manifest delta for review. Aggr
 required checks even when validation jobs skip because no relevant files changed; the Flux aggregate
 stops when its workflow is cancelled.
 
+Every workflow sets top-level `permissions: contents: read`; a job that needs more declares it. Pin actions to a
+full commit SHA and `docker://` images to a digest. Avoid `pull_request_target`: it runs with elevated access, and
+GitHub blocks it on public repositories by default.
+
 ## Code style
 
 ### Code Comments
