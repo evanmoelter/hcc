@@ -82,6 +82,7 @@ task kubernetes:resources CLUSTER=main      # gather cluster state for troublesh
 task talos:render CLUSTER=apollo            # for Talos changes; renders machine configs
 task talos:kubeconfig CLUSTER=apollo        # refresh Apollo's admin kubeconfig
 task talos:talosconfig CLUSTER=apollo       # refresh Apollo's Talos API credentials
+task postgres:switchover CLUSTER=apollo app=mealie  # move a database primary off a node before draining it
 kubectx main | kubectx apollo               # switch clusters
 k9s                                         # poke around
 stern -n default <app>                      # tail logs
