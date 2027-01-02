@@ -22,6 +22,7 @@ their execution records.
 | Addressing, LoadBalancers, and IoT | [Networking](networking.md): VLANs, IP allocation, firewall rules, Multus, and node eligibility. |
 | Metrics, alerts, and dashboards | [Monitoring](monitoring.md): Prometheus, Grafana management decision, public-path checks, Pushover, and cluster/Flux dashboards. |
 | Node boot and disk protection | [Talos security](talos-security.md): Secure Boot, TPM encryption, recovery, and node conversion. |
+| PR reviews | [Code review](code-review.md): requesting Claude Code and Codex reviews, security limits, and setup. |
 | Manifest policies | [Linting](linting.md): policy definitions, exceptions, tests, and validation scope. |
 | Explorer provider evaluations | [In-cluster evaluation](k8s-explorer-evaluation.md): corpus preparation, provider Jobs, approvals, artifacts, and cleanup. |
 
