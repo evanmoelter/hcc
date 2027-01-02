@@ -174,6 +174,20 @@ Caveats:
 - some comments have leaked into the codebase. Just because a comment currently exists doesn't mean it's accurate or an acceptable pattern to follow.
 - machine-read annotations and directives are outside this policy.
 
+## Code Review Rules
+
+[Claude Code and Codex review PRs on request](./docs/code-review.md), and both follow these rules.
+
+Look hardest for:
+
+- Data loss: a PVC, database, or backup that a change deletes, prunes, or restores over.
+- Plaintext secrets, and internal services exposed through the external gateway or tunnel.
+- Flux reconciles that fail or race: missing `dependsOn`, unregistered files, wrong names, or unset substitutions.
+- Changes that break a running app on upgrade, such as an immutable field or a skipped migration.
+- Docs in this repository that the change makes wrong.
+
+Don't report style, schema errors CI already catches, problems that predate the PR, or speculation.
+
 ## Commits and pull requests
 
 Graphite is used to manage the branch/commit/PR lifecycle. The operator's Graphite skills document the current best practices.
